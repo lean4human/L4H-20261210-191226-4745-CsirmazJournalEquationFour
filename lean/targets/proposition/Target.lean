@@ -71,6 +71,8 @@ def csirmazJournalFourRow (H : CsirmazJournalFourProfile) (k : ℕ) : Prop :=
   let q : ℝ := 2 ^ k - 1
   0 ≤ q * S + (((k : ℝ) + 1) * 2 ^ k - 1) * A + ((k : ℝ) - 1) * q * B + I X Y ALabel
 
+-- Mathematics 14(16), 3015, Section 6, p. 11, equation (4), as transcribed in the pinned TrureTuring dossier.
+-- The closure and finite-marginal-entropy PMF are the two registered formalization domains.
 def wishpool_target_prop : Prop :=
   (∀ (β : ℝ), 1 < β → ∀ (H : CsirmazJournalFourProfile),
     csirmazJournalFourAlmostEntropic.{u} (Real.log β)⁻¹ H →

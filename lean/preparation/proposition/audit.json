@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Depth one is included and gives T+3A+B+U ≥ 0. The requested uniform range starts at one. Base one is outside the domain.",
+      "clause": "range",
+      "conclusion": "Each branch concludes the same nonnegative journal row at every admissible depth. The frozen Prop states validity of the family and the cited proof implements the requested induction through the indexed Pascal recurrence.",
+      "definitions": "The real scale is the inverse of the natural logarithm of β. The exponent uses the natural k and the affine coefficients use its real cast.",
+      "dependencies": "Both public endpoints take exactly the base and depth bounds used by the target, with their separate source-law domain premises.",
+      "hypotheses": "The base inequality ensures the entropy scale is positive. The two branches retain their respective profile and marginal summability premises.",
+      "nonvacuity": "For example β=2 and k=1 are admissible. A point mass supplies entropy zero in either branch, with summable atoms and a normalized finite law.",
+      "quantifiers": "Each branch quantifies over every real logarithm base β satisfying 1 < β and every natural k satisfying 1 ≤ k. Positive naturals enumerate all the requested integers.",
+      "scope_and_credit": "Csirmaz’s journal Section 6, page 11, specifies all k ≥ 1 and asks for a formal inductive proof. TrureTuring PR 40700 records the fixed declarations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the separate (k−1)q_k B term vanishes while q_k S retains B with coefficient one. At k=0 the printed row would reduce to U.",
+      "clause": "row",
+      "conclusion": "Lean’s left-hand zero and ≤ encode the same order as the manuscript’s expression ≥ 0. The final summand is I(x;y given a).",
+      "definitions": "Substituting S=T+B yields coefficients q_k, (k+1)2^k−1, kq_k and 1 in the order T,A,B,U.",
+      "dependencies": "The definition journalFour in FiniteLaw.lean lines 630–639 uses the same journal coefficients, the two ordered label pairs and the conditional mutual information given a.",
+      "hypotheses": "The row requires its profile domain through the surrounding target. There is no auxiliary small-defect budget in either conjunct.",
+      "nonvacuity": "For deterministic readings all entropies, both defects and the terminal conditional information are zero, so equality occurs.",
+      "quantifiers": "The row is evaluated at every natural k with 1 ≤ k in both conjuncts. It uses one entropy profile at a time.",
+      "scope_and_credit": "The publisher’s PDF on page 11 prints S as the sum of the two Ingleton terms plus the b-defect. The fixed declarations prove this signed journal row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated label occurs once in a union. The empty conditioning block is permitted and has entropy zero for both domains.",
+      "clause": "cmi",
+      "conclusion": "The empty conditioning block recovers the unconditional information formula from Section 2 on page 2. This gives the two unconditional information terms in each Section 5 Ingleton expression.",
+      "definitions": "Finset union realizes concatenation. Conditional mutual information is H(P∪W)+H(Q∪W)−H(W)−H(P∪Q∪W).",
+      "dependencies": "The frozen four-term entropy identity comes from the journal’s Section 2. The fixed proof solution transports the identity under the bijection of the six label types.",
+      "hypotheses": "The closure branch explicitly fixes H(∅)=0. The discrete branch uses the pushforward of the joint PMF to the unique empty tuple.",
+      "nonvacuity": "Singleton blocks for x and y and the empty block exist in both domains. Taking all six readings deterministic realizes their entropies.",
+      "quantifiers": "Each conditional-information expression accepts three label blocks. The six singleton labels used by the row come from the same type.",
+      "scope_and_credit": "These Shannon conventions instantiate the information terms attributed to Csirmaz’s question. The frozen target encodes them as definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At depth one q equals one. The coefficient of the extra B term is zero and U keeps its a-conditioning.",
+      "clause": "notation",
+      "conclusion": "The two G terms are G(a,b) and G(c,d). S adds B to their sum, U conditions on a and q is 2^k−1 in the reals.",
+      "definitions": "The local G adds two conditional mutual informations and I(p;q), then subtracts I(x;y). D adds the defects conditioned on y and on x.",
+      "dependencies": "The fixed journalFour definition in FiniteLaw.lean lines 629–639 uses two ingleton terms, the same defects at empty ambient conditioning and the final conditional information term.",
+      "hypotheses": "All terms share x, y and the same entropy profile. A is the a-defect, B is the b-defect, and CLabel and DLabel designate c and d in the second Ingleton term.",
+      "nonvacuity": "The finite laws allow deterministic or distinct coordinate readings. The G and D expressions are defined even when an entropy or defect vanishes.",
+      "quantifiers": "The row uses the labels x, y, a, b, c and d together and substitutes a natural depth in q_k for both profile domains.",
+      "scope_and_credit": "Section 5, page 7, sets the Ingleton sign convention and Section 6, page 11, assigns the roles of a and b in equation (4). The separate question about exchanging a and b concerns Theorem 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deterministic finite laws have zero entropy on every block. The empty value is supplied separately since the closure coordinate space uses nonempty blocks.",
+      "clause": "closure",
+      "conclusion": "The proposition asks that the same linear expression be nonnegative on the closure at each depth, including finite profiles themselves.",
+      "definitions": "The nonempty subsets index 2^6−1=63 real coordinates. Finite sample types and six label-dependent finite alphabets generate the profiles.",
+      "dependencies": "The fixed journal_four_almostEntropic_base declaration takes the same finite-law generators and logarithmic scale. At each depth the row defines a closed halfspace in the nonempty coordinates.",
+      "hypotheses": "Every finite-law witness has nonnegative weights summing to one. The empty coordinate is zero and the topology on the 63 coordinates is Euclidean.",
+      "nonvacuity": "One sample point and six singleton alphabets with total mass one put the zero vector in the generating set and therefore in its closure.",
+      "quantifiers": "For each fixed base, the first conjunct ranges over all real profiles on the six-label blocks satisfying the given closure condition.",
+      "scope_and_credit": "The paper defines almost-entropic profiles through Euclidean closure on page 2. The frozen finite-alphabet generators give that closure because the finitely many finite marginal entropies converge under simultaneous finite coarsening.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero mass the entropy atom is zero. The empty-block distribution is concentrated on the empty tuple and contributes zero.",
+      "clause": "discrete",
+      "conclusion": "The same nonnegative row applies to the marginal profile multiplied by (log β)⁻¹. This is the change from nats to the chosen base.",
+      "definitions": "For every block, p maps along the restricted readout. The real mass of each atom enters Real.negMulLog, and entropy is the sum over that marginal.",
+      "dependencies": "The pinned journal_four_discrete uses PMF.map, Summable and the same positive scale, with finite coarsenings of one joint law.",
+      "hypotheses": "Summable is required separately at every block of the same joint law. The base bound and positive depth bound are explicit after this premise.",
+      "nonvacuity": "A point mass on any sampled tuple satisfies every marginal summability premise. Finite laws also give summable marginal entropy sums.",
+      "quantifiers": "The second conjunct ranges over a sample type Ω, six label-dependent alphabet types, one PMF p and a dependent tuple readout f.",
+      "scope_and_credit": "The paper begins with jointly distributed discrete random variables in Section 2. The frozen PMF branch specifies finite real marginal entropies and TrureTuring’s second declaration proves the same row on them.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A deterministic joint law has zero entropy throughout. Its marginal distributions and its entropy vector provide valid inputs to both conjuncts, including at depth one.",
+      "clause": "two-domains",
+      "conclusion": "Both conjuncts give the nonnegative value of the journal row at every permitted base and depth. The discrete profile is first scaled by the inverse natural logarithm of the base.",
+      "definitions": "The closure condition and the pointwise discrete entropy series each produce a profile for the common row. The top-level conjunction demands both conclusions.",
+      "dependencies": "The two fixed public declarations supply the respective implications. The solution maps the six label constructors bijectively and transports closure, PMF restrictions and marginal atom sums along the resulting coordinate maps.",
+      "hypotheses": "In the first conjunct require zero empty entropy and finite-profile closure at the chosen base. In the second require a summable family of entropy atoms for every marginal of one PMF.",
+      "nonvacuity": "For instance a singleton sample type, singleton alphabets and mass one satisfy the first conjunct through its generating set and the second through finite support.",
+      "quantifiers": "The first quantifies over every admissible base, almost-entropic profile and positive depth. The second quantifies over each joint PMF and readout before its base and depth.",
+      "scope_and_credit": "Csirmaz’s positive-depth journal request determines the inequality. The frozen manuscript spells out two profile domains and the fixed TrureTuring declaration for each supplies the positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b946724b047a661d46c15258f8d58995e121fa9202da473496145e4435a37ad4",
+  "repository": "lean4human/L4H-20261210-191226-4745-CsirmazJournalEquationFour",
+  "reviewer_operation": "site-review-X0LeNT0DQGKlTxpD9OAvA_RT4jfAmk5D1wtaRBnI8P8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal byline identifies Laszlo Csirmaz, and Section 6 on page 11 asks for the formal inductive proof of equation (4) after specifying all k ≥ 1. The seven clauses cover its range, signed inequality, conditional information convention, abbreviations and two profile formulations, together with the conjunction requiring both. Section 2 defines discrete entropy profiles and their Euclidean closure, and Section 5 gives the Ingleton sign convention. The frozen finite-alphabet closure and summable marginal PMFs express that framework in fixed logarithm units. Finite-alphabet laws are discrete laws and finite-entropy discrete profiles are limits of finite-alphabet coarsenings. The row requires only the stated entropy domains and positive depth. The distinct symmetry question immediately following equation (4) has its own wording and scope. TrureTuring PR 40700 supplies two fixed positive proof declarations for the target.",
+  "source_digest": "e066ce08a871207bbfcc2a0f7e072019d6e9e70cd66741493e45679176038680",
+  "target_id": "proposition"
+}

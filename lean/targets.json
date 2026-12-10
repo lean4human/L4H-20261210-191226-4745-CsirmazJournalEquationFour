@@ -28,14 +28,14 @@
         "authors": [
           "Laszlo Csirmaz"
         ],
-        "locator": "Mathematics 14(16), article 3015, §6, p. 11, equation (4), k ≥ 1. DOI 10.3390/math14163015.",
+        "locator": "Mathematics 14(16), article 3015, §6, p. 11, equation (4), $k\\ge 1$. DOI 10.3390/math14163015.",
         "path": "README.md",
-        "prior_credit": "Laszlo Csirmaz posed the journal question. TrureTuring proved the uniform inequality on the almost-entropic closure and for discrete joint laws in pull request 40700.",
-        "revision": "64076b542cde69bd23da8b3d9e26fc0a0e25e490",
-        "sha256": "d8c3aef9d9b4db1faffce7814618f9689e0c589f4117f25b891e1a0691bab4df"
+        "prior_credit": "The pinned TrureTuring dossier attributes the journal question to Laszlo Csirmaz. TrureTuring proved the uniform inequality on the almost-entropic closure and for discrete joint laws with finite marginal entropies in pull request 40700.",
+        "revision": "8f6de3e306cd185e922ecee93db03cf2b8653b3c",
+        "sha256": "e066ce08a871207bbfcc2a0f7e072019d6e9e70cd66741493e45679176038680"
       },
       "state": "preparing",
-      "target_digest": "ef5a91433f5ec112a60f48b81eb23c6c1c54e929c2a98444b1be0fd9dcf51227"
+      "target_digest": "5ed9da20bded970756b8cd7b0cdae93ef7f0875df62630b0b1a12222c18c5ae4"
     }
   }
 }

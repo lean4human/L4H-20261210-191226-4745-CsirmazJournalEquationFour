@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191226-4745-CsirmazJournalEquationFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 1$ and every fixed logarithm base $\\beta>1$, give an inductive proof of the journal inequality\n$$\nq_kS+\\bigl((k+1)2^k-1\\bigr)A+(k-1)q_kB+U\\ge 0.\n$$\n\nEstablish the inequality for every almost-entropic profile and for the marginal entropy profile of every discrete joint law with finite marginal entropies, as specified below.",
+          "title": "Csirmaz’s six-variable Ingleton stability inequality, equation (4)",
+          "value": "The uniform row controls the sum of two Ingleton expressions by two conditional information defects across all positive depths."
+        },
+        "zh": {
+          "statement": "对任意整数 $k\\ge 1$ 和任意固定的对数底 $\\beta>1$，给出期刊式 (4) 的归纳证明\n$$\nq_kS+\\bigl((k+1)2^k-1\\bigr)A+(k-1)q_kB+U\\ge 0.\n$$\n\n证明该不等式对下述每个几乎熵轮廓，以及对每个具有有限边缘熵的离散联合分布的边缘熵轮廓均成立。",
+          "title": "Csirmaz 的六变量 Ingleton 稳定性不等式（式 (4)）",
+          "value": "这族统一不等式在所有正整数深度用两个条件信息缺陷控制两个 Ingleton 表达式之和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Laszlo Csirmaz"
+        ],
+        "locator": "Mathematics 14(16), article 3015, §6, p. 11, equation (4), k ≥ 1. DOI 10.3390/math14163015.",
+        "path": "README.md",
+        "prior_credit": "Laszlo Csirmaz posed the journal question. TrureTuring proved the uniform inequality on the almost-entropic closure and for discrete joint laws in pull request 40700.",
+        "revision": "64076b542cde69bd23da8b3d9e26fc0a0e25e490",
+        "sha256": "d8c3aef9d9b4db1faffce7814618f9689e0c589f4117f25b891e1a0691bab4df"
+      },
+      "state": "preparing",
+      "target_digest": "ef5a91433f5ec112a60f48b81eb23c6c1c54e929c2a98444b1be0fd9dcf51227"
+    }
+  }
 }

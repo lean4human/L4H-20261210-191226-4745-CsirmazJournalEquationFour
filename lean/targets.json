@@ -24,6 +24,30 @@
           "value": "这族统一不等式在所有正整数深度用两个条件信息缺陷控制两个 Ingleton 表达式之和。"
         }
       },
+      "review": {
+        "boundary_cases": "Depth one gives T+3A+B+U ≥ 0. Empty-block entropy and zero mass contribute zero. The base is strictly greater than one.",
+        "correspondence": {
+          "conclusion": "The requested row is nonnegative at every allowed depth and base on each of the two profile domains.",
+          "correspondence": "The printed row and the definitions on pages 2, 7, and 11 agree term by term with the frozen manuscript and Lean. The target’s two conjuncts use the same row with the journal’s positive integer range.",
+          "definitions": "Section 2 gives the entropy and conditional information conventions and Section 5 gives the sign of the Ingleton expression. The frozen notation abbreviates the two Ingleton terms, both conditional information defects, the terminal information term, and the powers of two in the journal row.",
+          "hypotheses": "One conjunct takes the closure of normalized finite entropy vectors with an explicit zero empty coordinate. The other takes every marginal of a joint discrete PMF with summable Shannon atoms.",
+          "reviewer": "site-review-X0LeNT0DQGKlTxpD9OAvA_RT4jfAmk5D1wtaRBnI8P8",
+          "scope": "The audited proposition is the uniform journal row in the two stated entropy domains. The neighboring question about modifying Theorem 2 by the a and b symmetry has an independent request in the same paragraph. The two entropy-domain formulations spell out Section 2’s scope and its positive rescaling.",
+          "source_statement": "Section 6, page 11, of Csirmaz’s Mathematics article asks for a formal inductive proof of the six-variable equation (4) for all positive integer depths. The frozen manuscript states the entropy units by quantifying over each fixed logarithm base greater than one."
+        },
+        "dependencies": "The row uses entropy arithmetic, Shannon information and the pinned prior proof by conditional copies and Pascal summation. The closures and PMF sums are encoded through Mathlib.",
+        "domains": "The first domain is a finite-dimensional real product closure. The second uses arbitrary discrete PMFs on one sample type with a readout to the six alphabets.",
+        "evidence": {
+          "audit_sha256": "fd22d9f941fd0a1b44a8fd1ed50dea800530b4ffe7110aeeafd4e7461ca3b604",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b946724b047a661d46c15258f8d58995e121fa9202da473496145e4435a37ad4"
+        },
+        "nonvacuity": "A unit point mass on six deterministic readings gives a valid entropy profile in both domains and equality in the row.",
+        "preparer": "site-publication-8f6de3e306cd185e922ecee93db03cf2b8653b3c",
+        "reviewer": "site-review-X0LeNT0DQGKlTxpD9OAvA_RT4jfAmk5D1wtaRBnI8P8",
+        "source_sha256": "e066ce08a871207bbfcc2a0f7e072019d6e9e70cd66741493e45679176038680",
+        "target_digest": "5ed9da20bded970756b8cd7b0cdae93ef7f0875df62630b0b1a12222c18c5ae4"
+      },
       "source": {
         "authors": [
           "Laszlo Csirmaz"
@@ -34,7 +58,7 @@
         "revision": "8f6de3e306cd185e922ecee93db03cf2b8653b3c",
         "sha256": "e066ce08a871207bbfcc2a0f7e072019d6e9e70cd66741493e45679176038680"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5ed9da20bded970756b8cd7b0cdae93ef7f0875df62630b0b1a12222c18c5ae4"
     }
   }

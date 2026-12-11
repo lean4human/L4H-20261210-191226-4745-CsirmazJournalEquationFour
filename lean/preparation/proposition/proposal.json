@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $k\\ge 1$ and every fixed logarithm base $\\beta>1$",
+      "id": "range",
+      "lean_fragment": "(∀ (β : ℝ), 1 < β → ∀ (H : CsirmazJournalFourProfile),\n    csirmazJournalFourAlmostEntropic.{u} (Real.log β)⁻¹ H →\n    ∀ (k : ℕ), 1 ≤ k → csirmazJournalFourRow H k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nq_kS+\\bigl((k+1)2^k-1\\bigr)A+(k-1)q_kB+U\\ge 0.\n$$",
+      "id": "row",
+      "lean_fragment": "  let S := G ALabel BLabel + G CLabel DLabel + B\n  let q : ℝ := 2 ^ k - 1\n  0 ≤ q * S + (((k : ℝ) + 1) * 2 ^ k - 1) * A + ((k : ℝ) - 1) * q * B + I X Y ALabel",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the six labels $x,y,a,b,c,d$. For a block of labels $W$, let $H(W)$ be its entropy in base $\\beta$, with $H(\\varnothing)=0$. Concatenation denotes union of label blocks. Write\n$$\nI(P;Q\\mid W)=H(PW)+H(QW)-H(W)-H(PQW),\\qquad I(P;Q)=I(P;Q\\mid\\varnothing).\n$$",
+      "id": "cmi",
+      "lean_fragment": "noncomputable def csirmazJournalFourCMI (H : CsirmazJournalFourProfile)\n    (P Q W : Finset CsirmazJournalFourLabel) : ℝ :=\n  H (P ∪ W) + H (Q ∪ W) - H W - H (P ∪ Q ∪ W)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set\n$$\n\\begin{aligned}\nG(p,q)&=-I(x;y)+I(x;y\\mid p)+I(x;y\\mid q)+I(p;q),\\\\\nD(z)&=I(x;z\\mid y)+I(y;z\\mid x),\\\\\nT&=G(a,b)+G(c,d),\\qquad A=D(a),\\qquad B=D(b),\\\\\nU&=I(x;y\\mid a),\\qquad S=T+B,\\qquad q_k=2^k-1 .\n\\end{aligned}\n$$",
+      "id": "notation",
+      "lean_fragment": "  let X : Finset CsirmazJournalFourLabel := {.x}\n  let Y : Finset CsirmazJournalFourLabel := {.y}\n  let ALabel : Finset CsirmazJournalFourLabel := {.a}\n  let BLabel : Finset CsirmazJournalFourLabel := {.b}\n  let CLabel : Finset CsirmazJournalFourLabel := {.c}\n  let DLabel : Finset CsirmazJournalFourLabel := {.d}\n  let I := csirmazJournalFourCMI H\n  let G := fun P Q => I X Y P + I X Y Q + I P Q ∅ - I X Y ∅\n  let D := fun Z => I X Z Y + I Y Z X\n  let A := D ALabel\n  let B := D BLabel\n  let S := G ALabel BLabel + G CLabel DLabel + B\n  let q : ℝ := 2 ^ k - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For the almost-entropic case, the 63 nonempty-block coordinates of $H$ lie in the Euclidean closure of the entropy vectors of all six-variable joint laws with finite alphabets, in the same base $\\beta$. The six alphabets may vary independently.",
+      "id": "closure",
+      "lean_fragment": "def csirmazJournalFourFiniteEntropyVectors (scale : ℝ) :\n    Set (CsirmazJournalFourNonempty → ℝ) :=\n  {h | ∃ (Ω : Type u) (F : CsirmazJournalFourLabel → Type u) (_ : Fintype Ω)\n      (_ : ∀ label, Fintype (F label)) (p : Ω → ℝ) (f : Ω → ∀ label, F label),\n      ((∀ ω, 0 ≤ p ω) ∧ ∑ ω, p ω = 1) ∧\n      h = csirmazJournalFourNonemptyCoordinates (scale • csirmazJournalFourFiniteProfile p f)}\n\ndef csirmazJournalFourAlmostEntropic (scale : ℝ) (H : CsirmazJournalFourProfile) : Prop :=\n  H ∅ = 0 ∧\n    csirmazJournalFourNonemptyCoordinates H ∈ closure (csirmazJournalFourFiniteEntropyVectors.{u} scale)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For the discrete case, take a single probability mass function $p$ on a sample set $\\Omega$ and a readout $f:\\Omega\\to\\prod_\\ell F_\\ell$, where $F_\\ell$ is the alphabet of label $\\ell$. For each block $W$, let $p_W$ be the pushforward of $p$ along the restriction of $f$ to $W$. Assume the family of real Shannon entropy atoms $-p_W(z)\\log p_W(z)$ is summable for every $W$, using the natural logarithm and the convention $0\\log 0=0$. Set $H(W)=(\\log\\beta)^{-1}\\sum_z -p_W(z)\\log p_W(z)$.",
+      "id": "discrete",
+      "lean_fragment": "noncomputable def csirmazJournalFourEntropyAtom {Ω : Type v} (p : PMF Ω) (ω : Ω) : ℝ :=\n  Real.negMulLog (p ω).toReal\n\nnoncomputable def csirmazJournalFourDiscreteProfile {Ω : Type v}\n    {F : CsirmazJournalFourLabel → Type u} (p : PMF Ω) (f : Ω → ∀ label, F label) :\n    CsirmazJournalFourProfile :=\n  fun s => ∑' z, csirmazJournalFourEntropyAtom (p.map fun ω => s.restrict (f ω)) z\n\ndef csirmazJournalFourFiniteMarginalEntropy {Ω : Type v}\n    {F : CsirmazJournalFourLabel → Type u} (p : PMF Ω) (f : Ω → ∀ label, F label) : Prop :=\n  ∀ s : Finset CsirmazJournalFourLabel,\n    Summable (csirmazJournalFourEntropyAtom (p.map fun ω => s.restrict (f ω)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish the inequality for every almost-entropic profile and for the marginal entropy profile of every discrete joint law with finite marginal entropies, as specified below.",
+      "id": "two-domains",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ (β : ℝ), 1 < β → ∀ (H : CsirmazJournalFourProfile),\n    csirmazJournalFourAlmostEntropic.{u} (Real.log β)⁻¹ H →\n    ∀ (k : ℕ), 1 ≤ k → csirmazJournalFourRow H k) ∧\n  (∀ (Ω : Type v) (F : CsirmazJournalFourLabel → Type u)\n    (p : PMF Ω) (f : Ω → ∀ label, F label),\n    csirmazJournalFourFiniteMarginalEntropy p f →\n    ∀ (β : ℝ), 1 < β → ∀ (k : ℕ), 1 ≤ k →\n    csirmazJournalFourRow ((Real.log β)⁻¹ • csirmazJournalFourDiscreteProfile p f) k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8f6de3e306cd185e922ecee93db03cf2b8653b3c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the journal row on the 63-coordinate almost-entropic closure and on the scaled marginal profile of a single discrete joint law with summable marginals.",
+      "credit": "Laszlo Csirmaz asks for the formal inductive proof in the journal’s Section 6, page 11, equation (4). TrureTuring PR 40700 supplies the two fixed Lean proof declarations.",
+      "motivation": "The row controls the sum of two Ingleton expressions at every positive depth using two conditional-information defects and a conditional mutual information term.",
+      "statement": "For every integer $k\\ge 1$ and every fixed logarithm base $\\beta>1$, give an inductive proof of the journal inequality\n$$\nq_kS+\\bigl((k+1)2^k-1\\bigr)A+(k-1)q_kB+U\\ge 0.\n$$\n\nEstablish the inequality for every almost-entropic profile and for the marginal entropy profile of every discrete joint law with finite marginal entropies, as specified below.",
+      "title": "Csirmaz’s six-variable Ingleton stability inequality, equation (4)"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述期刊式 (4) 在 63 个非空坐标的几乎熵闭包及单一离散联合律的缩放边缘轮廓上同时成立，离散分支要求各边缘熵项可求和。",
+      "credit": "Laszlo Csirmaz 在期刊原文第 6 节第 11 页提出式 (4) 的形式化归纳证明问题。TrureTuring 的 PR 40700 提供两个固定的 Lean 证明声明。",
+      "motivation": "这一族不等式在每个正整数深度用两个条件互信息缺陷和一个条件互信息项控制两个 Ingleton 表达式之和。",
+      "statement": "对任意整数 $k\\ge 1$ 和任意固定的对数底 $\\beta>1$，给出期刊式 (4) 的归纳证明\n$$\nq_kS+\\bigl((k+1)2^k-1\\bigr)A+(k-1)q_kB+U\\ge 0.\n$$\n\n证明该不等式对下述每个几乎熵轮廓，以及对每个具有有限边缘熵的离散联合分布的边缘熵轮廓均成立。",
+      "title": "Csirmaz 的六变量 Ingleton 稳定性不等式（式 (4)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191226-4745-CsirmazJournalEquationFour",
+  "review_scope": {
+    "boundary_cases": "Depth one gives T+3A+B+U ≥ 0. Empty-block entropy and zero mass contribute zero. The base is strictly greater than one.",
+    "correspondence": {
+      "conclusion": "The requested row is nonnegative at every allowed depth and base on each of the two profile domains.",
+      "correspondence": "The printed row and the definitions on pages 2, 7, and 11 agree term by term with the frozen manuscript and Lean. The target’s two conjuncts use the same row with the journal’s positive integer range.",
+      "definitions": "Section 2 gives the entropy and conditional information conventions and Section 5 gives the sign of the Ingleton expression. The frozen notation abbreviates the two Ingleton terms, both conditional information defects, the terminal information term, and the powers of two in the journal row.",
+      "hypotheses": "One conjunct takes the closure of normalized finite entropy vectors with an explicit zero empty coordinate. The other takes every marginal of a joint discrete PMF with summable Shannon atoms.",
+      "reviewer": "site-review-X0LeNT0DQGKlTxpD9OAvA_RT4jfAmk5D1wtaRBnI8P8",
+      "scope": "The audited proposition is the uniform journal row in the two stated entropy domains. The neighboring question about modifying Theorem 2 by the a and b symmetry has an independent request in the same paragraph. The two entropy-domain formulations spell out Section 2’s scope and its positive rescaling.",
+      "source_statement": "Section 6, page 11, of Csirmaz’s Mathematics article asks for a formal inductive proof of the six-variable equation (4) for all positive integer depths. The frozen manuscript states the entropy units by quantifying over each fixed logarithm base greater than one."
+    },
+    "dependencies": "The row uses entropy arithmetic, Shannon information and the pinned prior proof by conditional copies and Pascal summation. The closures and PMF sums are encoded through Mathlib.",
+    "domains": "The first domain is a finite-dimensional real product closure. The second uses arbitrary discrete PMFs on one sample type with a readout to the six alphabets.",
+    "nonvacuity": "A unit point mass on six deterministic readings gives a valid entropy profile in both domains and equality in the row.",
+    "preparer": "site-publication-8f6de3e306cd185e922ecee93db03cf2b8653b3c",
+    "reviewer": "site-review-X0LeNT0DQGKlTxpD9OAvA_RT4jfAmk5D1wtaRBnI8P8",
+    "source_sha256": "e066ce08a871207bbfcc2a0f7e072019d6e9e70cd66741493e45679176038680",
+    "target_digest": "5ed9da20bded970756b8cd7b0cdae93ef7f0875df62630b0b1a12222c18c5ae4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laszlo Csirmaz"
+    ],
+    "locator": "Mathematics 14(16), article 3015, §6, p. 11, equation (4), $k\\ge 1$. DOI 10.3390/math14163015.",
+    "path": "README.md",
+    "prior_credit": "The pinned TrureTuring dossier attributes the journal question to Laszlo Csirmaz. TrureTuring proved the uniform inequality on the almost-entropic closure and for discrete joint laws with finite marginal entropies in pull request 40700.",
+    "revision": "8f6de3e306cd185e922ecee93db03cf2b8653b3c",
+    "sha256": "e066ce08a871207bbfcc2a0f7e072019d6e9e70cd66741493e45679176038680"
+  },
+  "source_digest": "e066ce08a871207bbfcc2a0f7e072019d6e9e70cd66741493e45679176038680",
+  "sources": {
+    "README.md": {
+      "sha256": "e066ce08a871207bbfcc2a0f7e072019d6e9e70cd66741493e45679176038680"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set\nopen scoped BigOperators\n\nuniverse u v\n\ninductive CsirmazJournalFourLabel where\n  | x | y | a | b | c | d\n  deriving DecidableEq\n\ninstance : Fintype CsirmazJournalFourLabel :=\n  Fintype.ofList [.x, .y, .a, .b, .c, .d] (by intro label; cases label <;> simp)\n\nabbrev CsirmazJournalFourProfile := Finset CsirmazJournalFourLabel → ℝ\n\nabbrev CsirmazJournalFourNonempty := {s : Finset CsirmazJournalFourLabel // s.Nonempty}\n\ndef csirmazJournalFourNonemptyCoordinates (H : CsirmazJournalFourProfile) :\n    CsirmazJournalFourNonempty → ℝ :=\n  fun s => H s\n\nnoncomputable def csirmazJournalFourFiniteProfile {Ω : Type u} [Fintype Ω]\n    {F : CsirmazJournalFourLabel → Type u} [∀ label, Fintype (F label)]\n    (p : Ω → ℝ) (f : Ω → ∀ label, F label) : CsirmazJournalFourProfile := by\n  classical\n  exact fun s => ∑ z : ((label : s) → F label),\n    Real.negMulLog (∑ ω : Ω, if s.restrict (f ω) = z then p ω else 0)\n\ndef csirmazJournalFourFiniteEntropyVectors (scale : ℝ) :\n    Set (CsirmazJournalFourNonempty → ℝ) :=\n  {h | ∃ (Ω : Type u) (F : CsirmazJournalFourLabel → Type u) (_ : Fintype Ω)\n      (_ : ∀ label, Fintype (F label)) (p : Ω → ℝ) (f : Ω → ∀ label, F label),\n      ((∀ ω, 0 ≤ p ω) ∧ ∑ ω, p ω = 1) ∧\n      h = csirmazJournalFourNonemptyCoordinates (scale • csirmazJournalFourFiniteProfile p f)}\n\ndef csirmazJournalFourAlmostEntropic (scale : ℝ) (H : CsirmazJournalFourProfile) : Prop :=\n  H ∅ = 0 ∧\n    csirmazJournalFourNonemptyCoordinates H ∈ closure (csirmazJournalFourFiniteEntropyVectors.{u} scale)\n\nnoncomputable def csirmazJournalFourEntropyAtom {Ω : Type v} (p : PMF Ω) (ω : Ω) : ℝ :=\n  Real.negMulLog (p ω).toReal\n\nnoncomputable def csirmazJournalFourDiscreteProfile {Ω : Type v}\n    {F : CsirmazJournalFourLabel → Type u} (p : PMF Ω) (f : Ω → ∀ label, F label) :\n    CsirmazJournalFourProfile :=\n  fun s => ∑' z, csirmazJournalFourEntropyAtom (p.map fun ω => s.restrict (f ω)) z\n\ndef csirmazJournalFourFiniteMarginalEntropy {Ω : Type v}\n    {F : CsirmazJournalFourLabel → Type u} (p : PMF Ω) (f : Ω → ∀ label, F label) : Prop :=\n  ∀ s : Finset CsirmazJournalFourLabel,\n    Summable (csirmazJournalFourEntropyAtom (p.map fun ω => s.restrict (f ω)))\n\nnoncomputable def csirmazJournalFourCMI (H : CsirmazJournalFourProfile)\n    (P Q W : Finset CsirmazJournalFourLabel) : ℝ :=\n  H (P ∪ W) + H (Q ∪ W) - H W - H (P ∪ Q ∪ W)\n\ndef csirmazJournalFourRow (H : CsirmazJournalFourProfile) (k : ℕ) : Prop :=\n  let X : Finset CsirmazJournalFourLabel := {.x}\n  let Y : Finset CsirmazJournalFourLabel := {.y}\n  let ALabel : Finset CsirmazJournalFourLabel := {.a}\n  let BLabel : Finset CsirmazJournalFourLabel := {.b}\n  let CLabel : Finset CsirmazJournalFourLabel := {.c}\n  let DLabel : Finset CsirmazJournalFourLabel := {.d}\n  let I := csirmazJournalFourCMI H\n  let G := fun P Q => I X Y P + I X Y Q + I P Q ∅ - I X Y ∅\n  let D := fun Z => I X Z Y + I Y Z X\n  let A := D ALabel\n  let B := D BLabel\n  let S := G ALabel BLabel + G CLabel DLabel + B\n  let q : ℝ := 2 ^ k - 1\n  0 ≤ q * S + (((k : ℝ) + 1) * 2 ^ k - 1) * A + ((k : ℝ) - 1) * q * B + I X Y ALabel\n\n-- Mathematics 14(16), 3015, Section 6, p. 11, equation (4), as transcribed in the pinned TrureTuring dossier.\n-- The closure and finite-marginal-entropy PMF are the two registered formalization domains.\ndef wishpool_target_prop : Prop :=\n  (∀ (β : ℝ), 1 < β → ∀ (H : CsirmazJournalFourProfile),\n    csirmazJournalFourAlmostEntropic.{u} (Real.log β)⁻¹ H →\n    ∀ (k : ℕ), 1 ≤ k → csirmazJournalFourRow H k) ∧\n  (∀ (Ω : Type v) (F : CsirmazJournalFourLabel → Type u)\n    (p : PMF Ω) (f : Ω → ∀ label, F label),\n    csirmazJournalFourFiniteMarginalEntropy p f →\n    ∀ (β : ℝ), 1 < β → ∀ (k : ℕ), 1 ≤ k →\n    csirmazJournalFourRow ((Real.log β)⁻¹ • csirmazJournalFourDiscreteProfile p f) k)\n",
+    "state": "preparing",
+    "target_digest": "5ed9da20bded970756b8cd7b0cdae93ef7f0875df62630b0b1a12222c18c5ae4"
+  },
+  "target_id": "proposition"
+}

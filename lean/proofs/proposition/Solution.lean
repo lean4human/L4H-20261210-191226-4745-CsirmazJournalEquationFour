@@ -8,8 +8,6 @@ open D5.S3.Entropy.CsirmazIngleton
 open D5.S3.Entropy.Forgetting.CapacityMonotone (pushforward)
 open D5.S3.Entropy.MaxEntropy (shannonEntropy)
 
-noncomputable section
-
 universe u v
 
 private def labels : Original ≃ CsirmazJournalFourLabel where
@@ -47,7 +45,7 @@ private abbrev relabelReadout {Ω : Type v} {F : CsirmazJournalFourLabel → Typ
     (f : Ω → ∀ l, F l) (ω : Ω) (l : Original) : F (labels l) :=
   f ω (labels l)
 
-private def blockTuples (F : CsirmazJournalFourLabel → Type u) (S : Finset Original) :
+private noncomputable def blockTuples (F : CsirmazJournalFourLabel → Type u) (S : Finset Original) :
     ((l : localBlock S) → F l.1) ≃ ((l : S) → F (labels l.1)) := by
   let e := blockLabels S
   let A : localBlock S → Type u := fun l => F l.1
@@ -75,23 +73,33 @@ private theorem row_of_relabel (H : CsirmazJournalFourProfile) (k : ℕ)
 private theorem finiteProfile_relabel {Ω : Type u} [Fintype Ω]
     {F : CsirmazJournalFourLabel → Type u} [∀ l, Fintype (F l)]
     (p : Ω → ℝ) (f : Ω → ∀ l, F l) (S : Finset Original) :
-    finiteProfile (α := fun l => F (labels l)) p (relabelReadout f) S =
+    finiteProfile p (relabelReadout f) S =
       csirmazJournalFourFiniteProfile p f (localBlock S) := by
   classical
   let g := fun ω => (localBlock S).restrict (f ω)
   let e := blockTuples F S
-  change shannonEntropy (pushforward (e ∘ g) p) = _
-  rw [entropy_pushforward_injective p g e e.injective]
-  have hmass (z : (l : localBlock S) → F l.1) :
-      pushforward g p z = ∑ ω : Ω, if g ω = z then p ω else 0 := by
-    unfold pushforward
-    apply Finset.sum_congr rfl
-    intro ω _
-    by_cases h : g ω = z
-    · simp [h]
-    · simp [h, Ne.symm h]
-  simp only [shannonEntropy, csirmazJournalFourFiniteProfile, hmass, g,
-    Real.negMulLog_def]
+  change shannonEntropy (pushforward (e ∘ g) p) =
+    csirmazJournalFourFiniteProfile p f (localBlock S)
+  calc
+    shannonEntropy (pushforward (e ∘ g) p) =
+        ∑ z : ((l : S) → F (labels l.1)), Real.negMulLog (pushforward (e ∘ g) p z) := by
+      simp only [shannonEntropy, Real.negMulLog_def]
+    _ = ∑ z : ((l : localBlock S) → F l.1), Real.negMulLog (pushforward (e ∘ g) p (e z)) := by
+      simpa only [Function.comp_def, tsum_fintype] using
+        (e.tsum_eq (fun z => Real.negMulLog (pushforward (e ∘ g) p z))).symm
+    _ = csirmazJournalFourFiniteProfile p f (localBlock S) := by
+      unfold csirmazJournalFourFiniteProfile
+      apply Finset.sum_congr rfl
+      intro z _
+      apply congrArg Real.negMulLog
+      unfold pushforward
+      apply Finset.sum_congr rfl
+      intro ω _
+      by_cases h : (localBlock S).restrict (f ω) = z
+      · have he : (e ∘ g) ω = e z := congrArg (fun w => e w) h
+        simp [h, he]
+      · have he : (e ∘ g) ω ≠ e z := fun h' => h (e.injective h')
+        simp [h, he, Ne.symm he]
 
 private def localCoordinate (s : NonemptyCoordinate) : CsirmazJournalFourNonempty :=
   ⟨localBlock s.1, by

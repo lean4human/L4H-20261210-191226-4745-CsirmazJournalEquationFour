@@ -95,11 +95,9 @@ private theorem finiteProfile_relabel {Ω : Type u} [Fintype Ω]
       unfold pushforward
       apply Finset.sum_congr rfl
       intro ω _
-      by_cases h : (localBlock S).restrict (f ω) = z
-      · have he : (e ∘ g) ω = e z := congrArg (fun w => e w) h
-        simp [h, he]
-      · have he : (e ∘ g) ω ≠ e z := fun h' => h (e.injective h')
-        simp [h, he, Ne.symm he]
+      change (if (e ∘ g) ω = e z then p ω else 0) = (if g ω = z then p ω else 0)
+      have heq : (e ∘ g) ω = e z ↔ g ω = z := e.injective.eq_iff
+      rw [heq]
 
 private def localCoordinate (s : NonemptyCoordinate) : CsirmazJournalFourNonempty :=
   ⟨localBlock s.1, by
